@@ -23,20 +23,23 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:'Inter',system-ui,sans-serif;color:var(--body);background:#fff;font-size:16.5px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:clip}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:clip}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--body);background:#fff;font-size:16.5px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip}
 h1,h2,h3{font-family:'Archivo','Inter',sans-serif;color:var(--navy);line-height:1.12;letter-spacing:-.02em;font-weight:700}
 img{display:block;max-width:100%}
 a{color:var(--steel);text-decoration:none}
 a:hover{color:var(--steel-d)}
 .mono{font-family:'IBM Plex Mono',monospace}
 .container{max-width:1240px;margin:0 auto;padding:0 24px}
+.calc-card>*,.dash-metrics>*,.out-grid>*,.spec-chips>*,.steps>*,.projects>*,.spec-row>*,.w-row>*{min-width:0}
+.metric .v,.out-cell .v,.big-kw{overflow-wrap:anywhere}
 section{padding:92px 0;scroll-margin-top:82px}
 .label{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.20em;text-transform:uppercase;color:var(--steel);display:flex;align-items:center;gap:12px;margin-bottom:20px}
 .label::after{content:"";height:1px;width:56px;background:var(--border2)}
 .label.on-dark{color:#8FC1EE}.label.on-dark::after{background:rgba(255,255,255,.28)}
 h2{font-size:clamp(30px,4vw,44px);max-width:760px}
 .lead{margin-top:16px;font-size:18px;color:var(--body);max-width:720px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:600;font-size:15.5px;padding:15px 26px;border-radius:var(--radius);border:1px solid transparent;cursor:pointer;transition:background .18s,border-color .18s,color .18s;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:600;font-size:15.5px;padding:15px 26px;border-radius:var(--radius);border:1px solid transparent;cursor:pointer;transition:background .18s,border-color .18s,color .18s;white-space:normal;text-align:center}
 .btn-amber{background:var(--amber);color:var(--navy)}
 .btn-amber:hover{background:var(--amber-d);color:var(--navy)}
 .btn-ghost{border-color:rgba(255,255,255,.55);color:#fff;background:transparent}
@@ -63,7 +66,7 @@ nav.main a:hover{color:var(--steel);border-bottom-color:var(--steel)}
 .header-right{display:flex;align-items:center;gap:18px;margin-left:8px}
 .header-phone{font-family:'IBM Plex Mono',monospace;font-size:14px;font-weight:600;color:var(--navy);white-space:nowrap}
 .header-phone:hover{color:var(--steel)}
-.header-cta{padding:11px 18px;font-size:14px}
+.header-cta{padding:11px 18px;font-size:14px;white-space:nowrap}
 
 /* Hero */
 .hero{position:relative;background:var(--navy);color:#fff;overflow:hidden;padding:0}
@@ -297,11 +300,15 @@ footer a{color:#C9D9EC}footer a:hover{color:#fff}
   .footer-grid{grid-template-columns:1fr 1fr}
 }
 @media(max-width:860px){
-  table.pricing{min-width:700px}
-  table.pricing th,table.pricing td{padding-left:16px;padding-right:16px}
-  table.pricing th:first-child,table.pricing td:first-child{position:sticky;left:0;z-index:2;background:#fff;box-shadow:1px 0 0 var(--border)}
-  table.pricing th:first-child{background:var(--navy)}
-  table.pricing tbody tr:hover td:first-child{background:var(--light)}
+  .table-wrap{border:none;border-radius:0;overflow:visible;background:transparent}
+  table.pricing{min-width:0}
+  table.pricing thead{display:none}
+  table.pricing tbody,table.pricing tr,table.pricing td{display:block}
+  table.pricing tbody tr{border:1px solid var(--border);border-radius:12px;background:#fff;overflow:hidden;margin-bottom:16px}
+  table.pricing td{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:13px 18px;border-top:1px solid var(--border);text-align:right;white-space:normal}
+  table.pricing td:first-child{display:block;border-top:none;padding:18px;text-align:left}
+  table.pricing td::before{content:attr(data-label);font-family:'Inter',sans-serif;font-size:12.5px;font-weight:500;color:var(--muted);text-align:left;white-space:nowrap}
+  table.pricing td:first-child::before{content:none}
 }
 @media(max-width:720px){
   body{padding-bottom:calc(58px + env(safe-area-inset-bottom,0px))}
@@ -317,7 +324,6 @@ footer a{color:#C9D9EC}footer a:hover{color:#fff}
   .hero-sub{font-size:17px}
   .hero-ctas .btn{flex:1 1 100%}
   .spec-photo img{height:280px}
-  .table-hint{display:block}
   .spec-chips{grid-template-columns:1fr 1fr;margin-top:52px}
   .spec-chip{border-top:1px solid rgba(255,255,255,.14);padding:18px 16px 20px}
   .spec-chip:nth-child(-n+2){border-top:none}
@@ -583,8 +589,7 @@ footer a{color:#C9D9EC}footer a:hover{color:#fff}
     <h2>Fixed system pricing, subsidy deducted</h2>
     <p class="lead">Standard residential sizes installed across Ahmedabad, Gandhinagar, Surat and Vadodara. The price on your quotation is the price on your invoice.</p>
 
-    <p class="table-hint">↔ Swipe sideways to compare all pricing columns</p>
-    <div class="table-wrap" tabindex="0" role="region" aria-label="Pricing table — scroll horizontally on small screens">
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Pricing table">
       <table class="pricing">
         <thead>
           <tr><th scope="col">System</th><th scope="col">Gross Cost</th><th scope="col">Subsidy</th><th scope="col">Net Cost</th><th scope="col">Roof Area Needed</th><th scope="col">Generation / Month</th><th scope="col">Payback</th></tr>
@@ -592,19 +597,19 @@ footer a{color:#C9D9EC}footer a:hover{color:#fff}
         <tbody>
           <tr>
             <td><span class="sys-name">1 kW<span>2 × 550 Wp panels</span></span></td>
-            <td>₹58,000</td><td>− ₹30,000</td><td class="net">₹28,000</td><td>100 sq ft</td><td>120 kWh</td><td class="payback">2 yrs 5 mo</td>
+            <td data-label="Gross cost">₹58,000</td><td data-label="Subsidy">− ₹30,000</td><td class="net" data-label="Net cost">₹28,000</td><td data-label="Roof area needed">100 sq ft</td><td data-label="Generation / month">120 kWh</td><td class="payback" data-label="Payback">2 yrs 5 mo</td>
           </tr>
           <tr>
             <td><span class="sys-name">3 kW<span>6 × 550 Wp panels</span></span><span class="pop">Most chosen</span></td>
-            <td>₹1,74,000</td><td>− ₹78,000</td><td class="net">₹96,000</td><td>300 sq ft</td><td>360 kWh</td><td class="payback">2 yrs 9 mo</td>
+            <td data-label="Gross cost">₹1,74,000</td><td data-label="Subsidy">− ₹78,000</td><td class="net" data-label="Net cost">₹96,000</td><td data-label="Roof area needed">300 sq ft</td><td data-label="Generation / month">360 kWh</td><td class="payback" data-label="Payback">2 yrs 9 mo</td>
           </tr>
           <tr>
             <td><span class="sys-name">5 kW<span>10 × 550 Wp panels</span></span></td>
-            <td>₹2,90,000</td><td>− ₹78,000</td><td class="net">₹2,12,000</td><td>500 sq ft</td><td>600 kWh</td><td class="payback">3 yrs 8 mo</td>
+            <td data-label="Gross cost">₹2,90,000</td><td data-label="Subsidy">− ₹78,000</td><td class="net" data-label="Net cost">₹2,12,000</td><td data-label="Roof area needed">500 sq ft</td><td data-label="Generation / month">600 kWh</td><td class="payback" data-label="Payback">3 yrs 8 mo</td>
           </tr>
           <tr>
             <td><span class="sys-name">10 kW<span>19 × 550 Wp panels</span></span></td>
-            <td>₹5,80,000</td><td>− ₹78,000</td><td class="net">₹5,02,000</td><td>1,000 sq ft</td><td>1,200 kWh</td><td class="payback">4 yrs 4 mo</td>
+            <td data-label="Gross cost">₹5,80,000</td><td data-label="Subsidy">− ₹78,000</td><td class="net" data-label="Net cost">₹5,02,000</td><td data-label="Roof area needed">1,000 sq ft</td><td data-label="Generation / month">1,200 kWh</td><td class="payback" data-label="Payback">4 yrs 4 mo</td>
           </tr>
         </tbody>
       </table>
@@ -695,8 +700,7 @@ footer a{color:#C9D9EC}footer a:hover{color:#fff}
     <p class="lead">Actual monitored generation from commissioned SuryaKiran plants. Figures below are from the inverter app, not brochure estimates.</p>
 
     <div class="projects">
-      <article class="project">
-        <img src="images/hero.jpg" alt="3 kilowatt rooftop solar installation in Satellite, Ahmedabad" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1613665813446-82a78c468a1d?q=80&w=1200&auto=format&fit=crop';">
+      <article class="project">        <img src="images/hero.jpg" alt="3 kilowatt rooftop solar installation in Satellite, Ahmedabad" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1613665813446-82a78c468a1d?q=80&w=1200&auto=format&fit=crop';">
         <div class="project-body">
           <div class="project-loc"><h3>Satellite, Ahmedabad</h3><span class="project-cap">3 kW</span></div>
           <div class="project-data">
@@ -713,7 +717,8 @@ footer a{color:#C9D9EC}footer a:hover{color:#fff}
           <div class="project-loc"><h3>Adajan, Surat</h3><span class="project-cap">5 kW</span></div>
           <div class="project-data">
             <p class="row"><span>Generation</span><b>612 kWh/mo</b></p>
-            <p class="row"><span>Bill before → after</span><b>₹6,200 → ₹1,480</b></p>            <p class="row"><span>Payback</span><b>2 yrs 10 mo</b></p>
+            <p class="row"><span>Bill before → after</span><b>₹6,200 → ₹1,480</b></p>
+            <p class="row"><span>Payback</span><b>2 yrs 10 mo</b></p>
           </div>
           <p class="project-foot">DGVCL · Commissioned 2024 · 10 × 550Wp</p>
         </div>
